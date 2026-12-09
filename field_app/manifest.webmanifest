@@ -1,0 +1,16 @@
+{
+  "name": "PyroPrev Field — network installation",
+  "short_name": "PyroPrev Field",
+  "description": "Guided installation of a PyroPrev network: navigation, device configuration and link tests, offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1d2733",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}

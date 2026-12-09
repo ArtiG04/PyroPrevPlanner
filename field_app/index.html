@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1d2733">
+<title>PyroPrev Field</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <button id="btn-home" class="icon" title="Menu">☰</button>
+  <div id="title">PyroPrev Field</div>
+  <span id="pill-gps" class="pill">GPS —</span>
+  <span id="pill-link" class="pill">—</span>
+</header>
+
+<main id="main">
+  <section id="map-wrap">
+    <canvas id="map"></canvas>
+    <div id="map-tools">
+      <button id="btn-me" class="mt" title="Center on me">◎</button>
+      <button id="btn-target" class="mt" title="Center on the target">⌖</button>
+      <button id="btn-fit" class="mt" title="Whole zone">▣</button>
+      <button id="btn-jump" class="mt sim-only" title="Simulated GPS: jump next to the target">⇥</button>
+    </div>
+    <div id="map-hint"></div>
+  </section>
+
+  <section id="panel"></section>
+</main>
+
+<!-- Home / menu -->
+<div id="home" class="sheet hidden">
+  <div class="sheet-body">
+    <h2>PyroPrev Field <small id="app-ver"></small></h2>
+    <div id="home-pkg"></div>
+    <div class="card">
+      <label class="btn wide primary">Open a field package (.pyrofield)
+        <input id="file-pkg" type="file" accept=".pyrofield,.json,application/json" hidden>
+      </label>
+    </div>
+    <div id="home-more" class="hidden">
+      <div class="card">
+        <h3>Installation</h3>
+        <div class="row"><label>Team</label><select id="sel-team"></select></div>
+        <div class="row"><label>Operator</label><input id="in-operator" placeholder="Name"></div>
+        <button id="btn-continue" class="btn wide primary">Continue the installation</button>
+        <button id="btn-list" class="btn wide">Device list</button>
+      </div>
+      <div class="card">
+        <h3>Device and GPS</h3>
+        <div class="row"><label>Device link</label>
+          <select id="sel-link">
+            <option value="sim">Simulated device (test)</option>
+            <option value="ble">Bluetooth (real device)</option>
+          </select></div>
+        <div class="row"><label>GPS</label>
+          <select id="sel-gps">
+            <option value="real">Phone GPS</option>
+            <option value="sim">Simulated (tap the map)</option>
+          </select></div>
+        <div class="row"><label>Max distance</label><input id="in-tol" type="number" step="1" min="2"> <span>m</span></div>
+        <div class="row"><label>Min link margin</label><input id="in-margin" type="number" step="1" min="0"> <span>dB</span></div>
+        <div class="row"><label>GPS averaging</label><input id="in-avg" type="number" step="1" min="5"> <span>s</span></div>
+      </div>
+      <div class="card">
+        <h3>Log</h3>
+        <div id="log-info"></div>
+        <button id="btn-export" class="btn wide primary">Export the log (.pyroinstall)</button>
+        <button id="btn-share" class="btn wide">Share the log…</button>
+        <label class="btn wide">Merge another phone's log
+          <input id="file-merge" type="file" accept=".pyroinstall,.json,application/json" hidden>
+        </label>
+        <button id="btn-clear" class="btn wide danger">Clear this phone's log…</button>
+      </div>
+    </div>
+    <p class="small muted">Works with no coverage once installed: ⋮ ▸ Add to home screen.
+      Bluetooth needs Chrome on Android.</p>
+    <button id="btn-close-home" class="btn wide">Close</button>
+  </div>
+</div>
+
+<!-- Device list -->
+<div id="list" class="sheet hidden">
+  <div class="sheet-body">
+    <h2>Devices</h2>
+    <div id="list-body"></div>
+    <button id="btn-close-list" class="btn wide">Close</button>
+  </div>
+</div>
+
+<!-- QR scanner -->
+<div id="scanner" class="sheet hidden">
+  <div class="sheet-body center">
+    <video id="video" playsinline muted></video>
+    <p>Point the camera at the QR label of the device.</p>
+    <button id="btn-close-scan" class="btn wide">Cancel</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
